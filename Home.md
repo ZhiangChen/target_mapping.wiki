@@ -7,5 +7,8 @@ _**z**=**Cx** + **w**_
 where _**C**_ is an identity matrix, and _**w**_ is an independent Gaussian noise vector for the observation model.
 
 ## 2. Registration
+#### (1). Bounding box registration
+A new bounding box will be registered if its IoU (intersection over union) with any existing bounding boxes is smaller than a threshold.
 
+#### (2). Pointcloud semantics registration
 
