@@ -4,7 +4,19 @@ I use Kalman filtering to fuse bounding box coordinates from a neural network de
 _**x**=**Ax** + **e**_  
 where _**A**_ is an affine transformation matrix from the KTL tracking features, _**e**_ is an independent Gaussian noise vector. Object detection from a deep neural network is used as an observation model to update the state variable.  
 _**z**=**Cx** + **w**_  
-where _**C**_ is an identity matrix, and _**w**_ is an independent Gaussian noise vector for the observation model.
+where _**C**_ is an identity matrix, and _**w**_ is an independent Gaussian noise vector for the observation model.  
+
+Algorithm:  
+(1) Motion  
+_**x**(t) = **A**(t) **x**(t-1)_  
+_**Cov**(t) = **A**(t) **Cov**(t-1) **A**(t)^T + **R**_  
+_**e** ~ N(**0**,**R**)_  
+
+(2) Observation  
+_**K** = **Cov**(t) (**Cov**(t) + **Q**)^(-1)_  
+_**x**(t) = **x**(t) + **K**[**z**(t)-**x**(t)]_  
+_**Cov**(t) = (**I** - **K**)**Cov**(t)_  
+_**w** ~ N(**0**, **Q**)_
 
 ## 2. Registration
 #### (1). Bounding box registration
