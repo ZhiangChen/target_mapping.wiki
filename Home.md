@@ -26,7 +26,7 @@ Euclidean coordinate system rather than homogeneous coordinate system is used in
 
 ## 2. Registration
 #### (1). Bounding box registration
-A new bounding box will be registered if its IoU (intersection over union) with any existing bounding boxes is smaller than a threshold.
+A new bounding box will be registered if its IoU (intersection over union) with any existing bounding boxes is smaller than a threshold. A bounding box will be deregistered when the H matrix (in KLT tracker) becomes singular, which implies the target in the bounding box is moving out of the current frame.
 
 #### (2). Pointcloud semantics registration
 
