@@ -1,8 +1,8 @@
 # Target Tracking
 ## 1. Kalman Filtering
-I use Kalman filtering to fuse bounding box coordinates from a neural network detection and a KTL tracker. The state variable is the bounding box _**x**=(x_min, y_min, 1, x_max, y_max, 1)_ in homogeneous coordinate system, or _**u**=(x_min, y_min, x_max, y_max)_ in Euclidean coordinate system. I consider the KTL tracker as a motion model.  
+I use Kalman filtering to fuse bounding box coordinates from a neural network detection and a KLT tracker. The state variable is the bounding box _**x**=(x_min, y_min, 1, x_max, y_max, 1)_ in homogeneous coordinate system, or _**u**=(x_min, y_min, x_max, y_max)_ in Euclidean coordinate system. I consider the KLT tracker as a motion model.  
 _**x**=**Ax** + **e**_  
-where _**A** = [[**P**, **0**], [**0**, **P**]]_, _**P**_ is an affine transformation from the KTL tracking features, _**e**_ is a Gaussian noise vector. Object detection from a deep neural network is used as an observation model to update the state variable.  
+where _**A** = [[**P**, **0**], [**0**, **P**]]_, _**P**_ is an affine transformation from the KLT tracking features, _**e**_ is a Gaussian noise vector. Object detection from a deep neural network is used as an observation model to update the state variable.  
 _**z**=**Cx** + **w**_  
 where _**C**_ is an identity matrix, and _**w**_ is a Gaussian noise vector for the observation model.  
 
