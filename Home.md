@@ -30,3 +30,8 @@ A new bounding box will be registered if its IoU (intersection over union) with 
 
 #### (2). Pointcloud semantics registration
 
+## 3. Camera Model
+I follow the camera model and back-projection of points to rays in [Hartley and Zisserman's book](http://cvrs.whu.edu.cn/downloads/ebooks/Multiple%20View%20Geometry%20in%20Computer%20Vision%20(Second%20Edition).pdf). Rather than pseuo-inverse of P, finite camera model is used to pack-project a ray from a point _**x**_ in image frame.  
+_**X** = (**C** + u **M**^(-1)**x**, 1)_  
+where _**C**_ is the camera center in the global coordinate system, _u_ is a positive scalar, in the case of finite cameras _**M**_ is a non-singular matrix _**M** = **KR**_, _**K**_ is intrinsic camera matrix, _**R**_ is the camera rotation matrix w.r.t. the global coordinate system.
+ 
