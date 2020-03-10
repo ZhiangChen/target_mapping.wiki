@@ -40,4 +40,5 @@ where _**C**_ is the camera center in the global coordinate system, _u_ is a pos
 #### (1) 3D point contained in a cone
 A cone is composed of 4 3D rays reprojected from a bounding box using the above camera model. To decide if a point is in the cone, I first represent the cone by 4 half spaces converted from the 4 3D rays:  
 __**HX** >= **0**__  
-where _**H**_ is a 4x3 matrix composed of 4 rows of normal vectors (of the half spaces), and _**X** = (x, y, z)_ is the 3D point to be decided. If the inequality is satisfied, the point is in the cone; otherwise, not.
+where _**H**_ is a 4x3 matrix composed of 4 rows of normal vectors (of the half spaces), and _**X** = (x, y, z)_ is the 3D point to be decided. If the inequality is satisfied, the point is in the cone; otherwise, not.  
+Note: A normal vector of two vectors can be computed from cross product.
