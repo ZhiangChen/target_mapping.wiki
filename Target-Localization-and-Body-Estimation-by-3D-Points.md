@@ -4,22 +4,35 @@ _**X** = (**C** + u **M**^(-1)**x**, 1)_
 where _**C**_ is the camera center in the global coordinate system, _u_ is a positive scalar, in the case of finite cameras _**M**_ is a non-singular matrix _**M** = **KR**_, _**K**_ is intrinsic camera matrix, _**R**_ is the camera rotation matrix w.r.t. the global coordinate system.
 
 ## 4. 3D particles
-#### (1) 3D point contained in a cone
+#### (1). 3D point contained in a cone
 A cone is composed of 4 3D rays reprojected from a bounding box using the above camera model. To decide if a point is in the cone, I first represent the cone by 4 half spaces converted from the 4 3D rays:  
 __**HX** >= **0**__  
 where _**H**_ is a 4x3 matrix composed of 4 rows of normal vectors (of the half spaces), and _**X** = (x, y, z)_ is the 3D point to be decided. If the inequality is satisfied, the point is in the cone; otherwise, not.  
 Note: A normal vector of two vectors can be computed from cross product. The normal vector direction, which can be obtained the order of cross product, determines the half-space directions.
 
-#### (2) 3D point transformation
+#### (2). 3D point transformation
 The above formula requires points in camera coordinate system. Thus, I convert points in world coordinate system to points in camera coordinate system as follows:  
 _**P**(c) = **T**(w2c) **P**(w)_  
 where _**P**(c)_ is points in camera coordinate system, _**P**(w)_ is points in world coordinate system, _**T**(w2c)_ is transform from world to camera, _**T**(w2c)=**T**(c2w)^(-1)_, and _**T**(c2w)=**T**(b2w)**T**(c2b)_.
 
-#### (3) 3D point generation(initialization)
+#### (3). 3D point generation(initialization)
 To randomly generate 3D points in a cone, there are the following steps.  
 - randomly generate 3D points in a rectangle that is the intersection between the cone and the plane z=1 in the camera coordinate system: _**p**=a1* **ray**1 + a2* **ray**2 + a3* **ray**3 + a4* **ray**4_, where _a1+a2+a3+a4=1_, and _a1,a2,a3,a4>=0_  
 - randomly scale the above points: _**p**=a**p**_, where _a_ is a random scalar  
-- convert the points to world coordinate system
+- convert the points to world coordinate system  
 
-#### (4) Update points
+In practice, I use matrix form of the above steps to generate a bunch of points. 
+```
+A ~ U(4, n) # n is the number points
+S = Diag(|A|) # |.| is manhattan distance of all columns
+A_ = AS^(-1) # all the columns of A_ are random (a1, a2, a3, a4) above
+P = C^(T)A_ # C is a cone, C=[r1, r2, r3, r4]
+z = aU(n) + b # a uniform sampling of z distances in a certain range
+Z = Diag(z)
+P_ = PZ
+P_c = H(P) # H(.) is homogeneous transform
+P_w = TP_c # T is transformation from camera frame to world frame
+```
+
+#### (4). Update points
 I use importance sampling to update points. More weights are put on the points with smaller _**HX**_, which means points closer to the bounding box cone are more weighted. Then the points are resampled from a Gaussian distribution, and the resampled number is proportional to the weights.
