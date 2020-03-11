@@ -17,4 +17,6 @@ where _**P**(c)_ is points in camera coordinate system, _**P**(w)_ is points in 
 
 #### (3) 3D point generation(initialization)
 To randomly generate 3D points in a cone, I develop the following steps.  
-- randomly generate 3D points in a rectangle that is the intersection between the cone and the plane z=1 in the camera coordinate system: _**p**=a1* **ray**1 + a2* **ray**2 + a3* **ray**3 + a4* **ray**4_, where _a1+a2+a3+a4=1_, and _a1,a2,a3,a4>=0_
+- randomly generate 3D points in a rectangle that is the intersection between the cone and the plane z=1 in the camera coordinate system: _**p**=a1* **ray**1 + a2* **ray**2 + a3* **ray**3 + a4* **ray**4_, where _a1+a2+a3+a4=1_, and _a1,a2,a3,a4>=0_  
+- randomly scale the above points: _**p**=a**p**_, where _a_ is a random scalar  
+- convert the points to world coordinate system
