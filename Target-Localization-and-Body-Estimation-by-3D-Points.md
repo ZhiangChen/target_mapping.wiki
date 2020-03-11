@@ -1,0 +1,29 @@
+## 1. Kalman Filtering
+I use Kalman filtering to fuse bounding box coordinates from a neural network detection and a KLT tracker. The state variable is the bounding box _**x**=(x_min, y_min, 1, x_max, y_max, 1)_ in homogeneous coordinate system, or _**u**=(x_min, y_min, x_max, y_max)_ in Euclidean coordinate system. I consider the KLT tracker as a motion model.  
+_**x**=**Ax** + **e**_  
+where _**A** = [[**P**, **0**], [**0**, **P**]]_, _**P**_ is an affine transformation from the KLT tracking features, _**e**_ is a Gaussian noise vector. Object detection from a deep neural network is used as an observation model to update the state variable.  
+_**z**=**Cx** + **w**_  
+where _**C**_ is an identity matrix, and _**w**_ is a Gaussian noise vector for the observation model.  
+
+Algorithm:  
+(1) Motion  
+_**x**(t) = **A**(t) **x**(t-1)_  
+_**COv**(t) = **A**(t) **COv**(t-1) **A**(t)^T + **R**_  
+_**e** ~ N(**0**,**R**)_  
+
+(2) Observation  
+_**K** = **Cov**(t) (**Cov**(t) + **Q**)^(-1)_  
+_**u**(t) = **u**(t) + **K**[**z**(t)-**u**(t)]_  
+_**Cov**(t) = (**I** - **K**)**Cov**(t)_  
+_**w** ~ N(**0**, **Q**)_  
+
+In the motion model, I use homogeneous coordinate system because _**A**_ is an affine transformation in 2D homogeneous coordinate system. The Euclidean coordinate system and homogeneous system can be converted by a linear operation:  
+_**T_4x6** = [ [1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0] ]_  
+_**u** = **Tx**_  
+_**Cov** = **T COv**_  
+Euclidean coordinate system rather than homogeneous coordinate system is used in the observation model because the covariance matrix in homogeneous coordinate system is degenerate. In order to update Kalman gain _**K**_, the covariance needs to be invertible. 
+
+## 2. Registration
+#### (1). Bounding box registration
+A new bounding box will be registered if its IoU (intersection over union) with any existing bounding boxes is smaller than a threshold. A bounding box will be deregistered when the H matrix (in KLT tracker) becomes singular, which implies the target in the bounding box is moving out of the current frame.  
+False-positive detection is alleviated by measuring the [differential entropy](https://en.wikipedia.org/wiki/Multivariate_normal_distribution#Differential_entropy) of the bounding box distribution.
