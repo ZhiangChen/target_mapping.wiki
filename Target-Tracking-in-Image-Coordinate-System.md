@@ -26,4 +26,4 @@ Euclidean coordinate system rather than homogeneous coordinate system is used in
 ## 2. Registration
 #### (1). Bounding box registration
 A new bounding box will be registered if its IoU (intersection over union) with any existing bounding boxes is smaller than a threshold. A bounding box will be deregistered when the H matrix (in KLT tracker) becomes singular, which implies the target in the bounding box is moving out of the current frame.  
-False-positive detection is alleviated by measuring the [differential entropy](https://en.wikipedia.org/wiki/Multivariate_normal_distribution#Differential_entropy) of the bounding box distribution.
+False-positive detection is alleviated by measuring the [differential entropy](https://en.wikipedia.org/wiki/Multivariate_normal_distribution#Differential_entropy) of the bounding box distribution.  
