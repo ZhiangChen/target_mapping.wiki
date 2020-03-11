@@ -14,3 +14,7 @@ Note: A normal vector of two vectors can be computed from cross product. The nor
 The above formula requires points in camera coordinate system. Thus, I convert points in world coordinate system to points in camera coordinate system as follows:  
 _**P**(c) = **T**(w2c) **P**(w)_  
 where _**P**(c)_ is points in camera coordinate system, _**P**(w)_ is points in world coordinate system, _**T**(w2c)_ is transform from world to camera, _**T**(w2c)=**T**(c2w)^(-1)_, and _**T**(c2w)=**T**(b2w)**T**(c2b)_.
+
+#### (3) 3D point generation(initialization)
+To randomly generate 3D points in a cone, I develop the following steps.  
+- randomly generate 3D points in a rectangle that is the intersection between the cone and the plane z=1 in the camera coordinate system: _**p**=a1* **ray**1 + a2* **ray**2 + a3* **ray**3 + a4* **ray**4_, where _a1+a2+a3+a4=1_, and _a1,a2,a3,a4>=0_
