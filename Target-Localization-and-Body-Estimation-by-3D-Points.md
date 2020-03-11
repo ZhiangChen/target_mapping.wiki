@@ -35,4 +35,4 @@ P_w = TP_c # T is transformation from camera frame to world frame
 ```
 
 #### (4). Update points
-I use importance sampling to update points. More weights are put on the points with smaller _**HX**_, which means points closer to the bounding box cone are more weighted. Then the points are resampled from a Gaussian distribution, and the resampled number is proportional to the weights.
+I use importance sampling to update points. More weights are put on the points with smaller _**HX**_, which means points closer to the bounding box cone are more weighted. Then the points are resampled from a Gaussian distribution, and the resample number is proportional to the weights.
