@@ -1,18 +1,1 @@
-# Target Tracking
-
-## 3. Camera Model
-I follow the camera model and back-projection of points to rays in [Hartley and Zisserman's book](http://cvrs.whu.edu.cn/downloads/ebooks/Multiple%20View%20Geometry%20in%20Computer%20Vision%20(Second%20Edition).pdf). Rather than pseuo-inverse of P, finite camera model is used to pack-project a ray from a point _**x**_ in image frame.  
-_**X** = (**C** + u **M**^(-1)**x**, 1)_  
-where _**C**_ is the camera center in the global coordinate system, _u_ is a positive scalar, in the case of finite cameras _**M**_ is a non-singular matrix _**M** = **KR**_, _**K**_ is intrinsic camera matrix, _**R**_ is the camera rotation matrix w.r.t. the global coordinate system.
-
-## 4. 3D particles
-#### (1) 3D point contained in a cone
-A cone is composed of 4 3D rays reprojected from a bounding box using the above camera model. To decide if a point is in the cone, I first represent the cone by 4 half spaces converted from the 4 3D rays:  
-__**HX** >= **0**__  
-where _**H**_ is a 4x3 matrix composed of 4 rows of normal vectors (of the half spaces), and _**X** = (x, y, z)_ is the 3D point to be decided. If the inequality is satisfied, the point is in the cone; otherwise, not.  
-Note: A normal vector of two vectors can be computed from cross product. The normal vector direction, which can be obtained the order of cross product, determines the half-space directions.
-
-#### (2) 3D point transformation
-The above formula requires points in camera coordinate system. Thus, I convert points in world coordinate system to points in camera coordinate system as follows:  
-_**P**(c) = **T**(w2c) **P**(w)_  
-where _**P**(c)_ is points in camera coordinate system, _**P**(w)_ is points in world coordinate system, _**T**(w2c)_ is transform from world to camera, _**T**(w2c)=**T**(c2w)^(-1)_, and _**T**(c2w)=**T**(b2w)**T**(c2b)_.
+# Target Mapping
