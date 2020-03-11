@@ -33,6 +33,7 @@ P_ = PZ
 P_c = H(P) # H(.) is homogeneous transform
 P_w = TP_c # T is transformation from camera frame to world frame
 ```
+![3D points generation](https://github.com/ZhiangChen/target_mapping/blob/master/img/points_generation.png)
 
 #### (4). Update points
 I use importance sampling to update points. More weights are put on the points with smaller _**HX**_, which means points closer to the bounding box cone are more weighted. Then the points are resampled from a Gaussian distribution, and the resample number is proportional to the weights.
