@@ -22,4 +22,4 @@ To randomly generate 3D points in a cone, there are the following steps.
 - convert the points to world coordinate system
 
 #### (4) Update points
-I use importance sampling to update points. I need to think of a smart way to do the sampling
+I use importance sampling to update points. More weights are put on the points with smaller _**HX**_, which means points closer to the bounding box cone are more weighted. Then the points are resampled from a Gaussian distribution, and the resampled number is proportional to the weights.
