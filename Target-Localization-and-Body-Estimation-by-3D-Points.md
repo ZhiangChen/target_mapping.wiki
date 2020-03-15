@@ -41,12 +41,12 @@ I use importance sampling to update points. More weights are put on the points w
 X_ = X + w # w is updating noise
 Z = HX_ >=0 # Z is the points in a bounding box
 Y = HX_ <0 # Y is the points out of the bounding box
-D = min(HY) # min(.) is to get the minimum of column values, 
+D = min(HZ) # min(.) is to get the minimum of column values, 
 # so D is a vector of the minimum distances to any bounding box edges
 sigma = a(T - N)/T + q # T is the total number of points, N is the number of points in the bounding box,
 # a is a proportional gain, q is bounding box noise
 W = N(D, sigma) # D is the distance to mean value, W is the weights for all points
-Y_ ~ <Y, W> # importance sampling/ resampling Y proportional to W
+Y_ ~ <Z, W> # importance sampling/ resampling Y proportional to W
 X_ = Y_ + Z
 ```
 In addition, when a bounding box is too close to the image edge, the updating should be different because the bounding box may only capture a part of an object body.
