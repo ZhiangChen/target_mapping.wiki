@@ -36,4 +36,17 @@ P_w = TP_c # T is transformation from camera frame to world frame
 ![3D points generation](https://github.com/ZhiangChen/target_mapping/blob/master/img/points_generation.png)
 
 #### (4). Update points
-I use importance sampling to update points. More weights are put on the points with smaller _**HX**_, which means points closer to the bounding box cone are more weighted. Then the points are resampled from a Gaussian distribution, and the resample number is proportional to the weights.
+I use importance sampling to update points. More weights are put on the points with smaller _**HX**_, which means points closer to the bounding box cone are more weighted. Then the points are resampled from a Gaussian distribution, and the resample number is proportional to the weights. The steps of updating points are described as follows:  
+```
+X_ = X + w # w is updating noise
+Z = HX_ >=0 # Z is the points in a bounding box
+Y = HX_ <0 # Y is the points out of the bounding box
+D = min(HY) # min(.) is to get the minimum of column values, 
+# so D is a vector of the minimum distances to any bounding box edges
+sigma = a(T - N)/T + q # T is the total number of points, N is the number of points in the bounding box,
+# a is a proportional gain, q is bounding box noise
+W = N(D, sigma) # D is the distance to mean value, W is the weights for all points
+Y_ ~ <Y, W> # importance sampling/ resampling Y proportional to W
+X_ = Y_ + Z
+```
+In addition, when a bounding box is too close to the image edge, the updating should be different because the bounding box may only capture a part of an object body.
