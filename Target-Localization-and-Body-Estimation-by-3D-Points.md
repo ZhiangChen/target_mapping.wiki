@@ -43,8 +43,9 @@ Z = HX_ >=0 # Z is the points in a bounding box
 Y = HX_ <0 # Y is the points out of the bounding box
 D = min(HZ) # min(.) is to get the minimum of column values, 
 # so D is a vector of the minimum distances to any bounding box edges
-sigma = a(T - N)/T + q # T is the total number of points, N is the number of points in the bounding box,
-# a is a proportional gain, q is bounding box noise
+sigma = a(T - N)/T  # T is the total number of points, 
+# N is the number of points in the bounding box,
+# a is a proportional gain
 W = N(D, sigma) # D is the distance to mean value, W is the weights for all points
 Y_ ~ <Z, W> # importance sampling/ resampling Y proportional to W
 X_ = Y_ + Z
