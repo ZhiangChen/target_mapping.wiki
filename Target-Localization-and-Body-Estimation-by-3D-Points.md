@@ -51,3 +51,14 @@ Y_ ~ <Z, W> # importance sampling/ resampling Y proportional to W
 X_ = Y_ + Z
 ```
 In addition, when a bounding box is too close to the image edge, the updating should be different because the bounding box may only capture a part of an object body.
+
+#### (4)*. Update points
+I also update points following the [depth filter](https://github.com/uzh-rpg/rpg_svo) method, which reprojects 3D points to images and resamples them based on their positions with respect to a bounding box. 
+```
+X_ = T(X + w) # w is updating noise, T is a transform from world to camera
+x_ = proj(X_)
+p = P(x|bbox) 
+X ~ Importance_Sampling(p) # X is updated 3D points
+```
+_P(**x**|bbox)_ is a two-variable distribution composed of Gaussian and uniform distributions, which is similar to the measurement posteriori in [SVO](http://rpg.ifi.uzh.ch/docs/ICRA14_Forster.pdf). The Gaussian distribution has a mean at the center of the bounding box and deviations as the half length of edges; the uniform distribution covers the bounding box.
+
