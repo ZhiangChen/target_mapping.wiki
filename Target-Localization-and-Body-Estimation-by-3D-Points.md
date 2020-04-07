@@ -60,5 +60,6 @@ x_ = proj(X_)
 p = P(x|bbox) 
 X ~ Importance_Sampling(p) # X is updated 3D points
 ```
-_P(**x**|bbox)_ is a two-variable distribution composed of Gaussian and uniform distributions, which is similar to the measurement posteriori in [SVO](http://rpg.ifi.uzh.ch/docs/ICRA14_Forster.pdf). The Gaussian distribution has a mean at the center of the bounding box and deviations as the half length of edges; the uniform distribution covers the bounding box.
+_P(**x**|bbox)_ is a two-variable distribution composed of Gaussian and uniform distributions, which is similar to the measurement posteriori in [SVO](http://rpg.ifi.uzh.ch/docs/ICRA14_Forster.pdf). The Gaussian distribution has a mean at the center of the bounding box and deviations as the half length of edges; the uniform distribution covers the bounding box.  
 
+[video]( https://www.youtube.com/watch?v=0n6vP2FJ5vM)
