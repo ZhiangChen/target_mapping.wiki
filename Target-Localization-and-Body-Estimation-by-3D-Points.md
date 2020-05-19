@@ -69,5 +69,5 @@ The center of an ellipsoid representation is the mean of 3D points. The three ma
 
 #### (6). Measurements
 When updating 3D points, the following metrics are also computed:
-- [Kullback–Leibler divergence](https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence#Multivariate_normal_distributions) (KL divergence): Localization is confirmed when KL divergence is smaller than a threshold.
+- [Kullback–Leibler divergence](https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence#Multivariate_normal_distributions) (KL divergence): Localization is confirmed when KL divergence is smaller than a threshold. i.e. KL(_P_old_ | _P_new_), the entropy of _P_new_ with respect to _P_old_.
 - [Differential entropy](https://en.wikipedia.org/wiki/Multivariate_normal_distribution#Differential_entropy): Either too compact or too sparse 3D points will be considered as false detection.
