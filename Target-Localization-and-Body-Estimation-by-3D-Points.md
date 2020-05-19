@@ -65,7 +65,7 @@ _P(**x**|bbox)_ is a two-variable distribution composed of Gaussian and uniform 
 [video]( https://www.youtube.com/watch?v=0n6vP2FJ5vM)
 
 #### (5). Ellipsoid representation
-The center of an ellipsoid representation is the mean of 3D points. The three major axes of the ellipsoid representation are acquired from the Principle Component Analysis.
+The center of an ellipsoid representation is the mean of 3D points. The three major axes of the ellipsoid representation are acquired from the [Principle Component Analysis](https://en.wikipedia.org/wiki/Principal_component_analysis#Covariances).
 
 #### (6). Measurements
 When updating 3D points, the following metrics are also computed:
